@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create — SERENOVA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .create-section {
+            max-width: 850px;
+            margin: 70px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .create-section h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin: 18px 0;
+            font-weight: 500;
+            letter-spacing: -1px;
+        }
+
+        .create-subtitle {
+            opacity: 0.7;
+            margin-bottom: 40px;
+        }
+
+        .writing-card {
+            text-align: left;
+            padding: 35px;
+            border: 1px solid rgba(160, 190, 160, 0.2);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .writing-card h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        #createPrompt {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            opacity: 0.85;
+            padding: 20px;
+            border-left: 2px solid #91a98d;
+            background: rgba(145, 169, 141, 0.07);
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 20px;
+        }
+
+        #newPrompt {
+            background: transparent;
+            border: 1px solid rgba(160, 190, 160, 0.35);
+            border-radius: 30px;
+            padding: 11px 20px;
+            color: inherit;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s ease;
+        }
+
+        #newPrompt:hover {
+            background: rgba(145, 169, 141, 0.12);
+            border-color: #91a98d;
+        }
+
+        .writing-label {
+            display: block;
+            margin: 35px 0 12px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            opacity: 0.65;
+            text-transform: uppercase;
+        }
+
+        #creativeWriting {
+            display: block;
+            width: 100%;
+            min-height: 280px;
+            resize: vertical;
+            box-sizing: border-box;
+            padding: 25px;
+            border: 1px solid rgba(160, 190, 160, 0.22);
+            border-radius: 15px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.025);
+            color: inherit;
+            font-family: Georgia, serif;
+            font-size: 1.05rem;
+            line-height: 2;
+            letter-spacing: 0.3px;
+            transition: border 0.3s ease, background 0.3s ease;
+        }
+
+        #creativeWriting::placeholder {
+            opacity: 0.4;
+            font-style: italic;
+        }
+
+        #creativeWriting:focus {
+            border-color: #91a98d;
+            background: rgba(145, 169, 141, 0.045);
+        }
+
+        .writing-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            font-size: 0.78rem;
+            opacity: 0.55;
+        }
+
+        #finishCreate {
+            display: block;
+            margin: 30px auto 0;
+            padding: 14px 28px;
+            border: 1px solid rgba(160, 190, 160, 0.4);
+            border-radius: 30px;
+            background: rgba(145, 169, 141, 0.13);
+            color: inherit;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #finishCreate:hover {
+            background: rgba(145, 169, 141, 0.25);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .writing-card {
+                padding: 22px;
+            }
+
+            #creativeWriting {
+                min-height: 230px;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+    <img src="images/serenova-logo.png" alt="Serenova">
+</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="mood.html">Your Mood</a>
+            <a href="explore.html" class="active">Explore</a>
+            <a href="garden.html">Your Garden</a>
+            <a href="journal.html">Journal</a>
+            <a href="checkin.html">Daily Check-in</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="create-section">
+
+        <p class="tagline">YOUR CREATIVE SPACE</p>
+
+        <h2>Let Your Thoughts Flow.</h2>
+
+        <p class="create-subtitle">
+            No rules. No expectations. Just you and your thoughts.
+        </p>
+
+        <div class="writing-card">
+
+            <h3>A little something to begin with...</h3>
+
+            <p id="createPrompt">
+                Write about a moment that made you smile.
+            </p>
+
+            <button id="newPrompt" type="button">
+                ↻ &nbsp; Another thought
+            </button>
+
+            <label class="writing-label" for="creativeWriting">
+                Your personal space
+            </label>
+
+            <textarea
+                id="creativeWriting"
+                placeholder="Somewhere between your thoughts and words, there is a story waiting to be written..."
+            ></textarea>
+
+            <div class="writing-footer">
+                <span>Take your time. There's no rush.</span>
+                <span id="wordCount">0 words</span>
+            </div>
+
+            <button
+                type="button"
+                id="finishCreate"
+                onclick="completeActivity('create')">
+                Complete Activity 🌱
+            </button>
+
+        </div>
+
+        <p class="explore-note">
+            Create without pressure. This space belongs to you.
+        </p>
+
+        <a href="explore.html">← Back to Explore</a>
+
+    </section>
+
+    <footer>
+        <h2><h2>Serenova</h2></h2>
+        <p>Find Your Calm. Rediscover Yourself..</p>
+        <p class="footer-small">Take your time. Your journey is your own.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        const writingArea = document.getElementById("creativeWriting");
+        const wordCount = document.getElementById("wordCount");
+
+        writingArea.addEventListener("input", function () {
+            const words = this.value.trim().split(/\s+/).filter(Boolean);
+            wordCount.textContent = words.length + (words.length === 1 ? " word" : " words");
+        });
+    </script>
+
+</body>
+</html>

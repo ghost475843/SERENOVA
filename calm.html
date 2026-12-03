@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERENOVA | Find Your Calm</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .calm-page {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 35px;
+            color: #a4c6a1;
+            text-decoration: none;
+        }
+
+        .calm-page h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .calm-subtitle {
+            color: #b8c7ba;
+        }
+
+        .breathing-circle {
+            width: 190px;
+            height: 190px;
+            margin: 65px auto;
+            border-radius: 50%;
+            background: radial-gradient(circle, #a4c6a1, #385b48);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #102219;
+            font-size: 19px;
+            font-weight: bold;
+            box-shadow: 0 0 45px rgba(164,198,161,0.2);
+            transform: scale(1);
+            transition: transform 4s ease-in-out;
+        }
+
+        .breathing-circle.expand {
+            transform: scale(1.35);
+        }
+
+        .calm-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .calm-controls button,
+        .sound-controls button {
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 1px solid #78977d;
+            background: #203329;
+            color: #e4eee4;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .calm-controls button:hover,
+        .sound-controls button:hover {
+            background: #385b48;
+        }
+
+        .sound-controls {
+            margin: 65px auto 20px;
+            padding: 30px;
+            max-width: 450px;
+            border: 1px solid rgba(164,198,161,0.2);
+            border-radius: 20px;
+            background: rgba(27,42,33,0.6);
+        }
+
+        .sound-controls h2 {
+            margin-bottom: 12px;
+        }
+
+        .sound-controls p {
+            color: #b8c7ba;
+            margin-bottom: 22px;
+        }
+
+        .volume-control {
+            margin-top: 25px;
+        }
+
+        .volume-control input {
+            width: 80%;
+            accent-color: #a4c6a1;
+            cursor: pointer;
+        }
+
+        #soundStatus {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #a4c6a1;
+        }
+
+        @media(max-width:600px) {
+            .calm-page h1 {
+                font-size: 32px;
+            }
+
+            .breathing-circle {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="calm-page">
+
+        <a href="explore.html" class="back-link">← Back to Explore</a>
+
+        <h1>Find Your Calm</h1>
+
+        <p class="calm-subtitle">
+            Slow down. Take a breath. Give yourself a moment.
+        </p>
+
+        <div class="breathing-circle" id="breathingCircle">
+            <span id="breathText">Ready?</span>
+        </div>
+
+        <div class="calm-controls">
+            <button type="button" id="startBtn">Start Breathing</button>
+            <button type="button" id="pauseBtn">Pause</button>
+        </div>
+
+        <section class="sound-controls">
+
+            <h2>Nature Ambience 🌿</h2>
+
+            <p>Relax with the peaceful sound of flowing water.</p>
+
+            <button type="button" id="soundBtn">
+                ▶ Play Nature Sound
+            </button>
+
+            <div class="volume-control">
+                <label for="volume">Volume</label>
+                <br><br>
+
+                <input
+                    type="range"
+                    id="volume"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.25"
+                >
+            </div>
+
+            <br>
+
+            <button type="button" id="muteBtn">No Sound</button>
+
+            <div id="soundStatus">Nature sound is currently off.</div>
+
+        </section>
+
+    </main>
+
+    <!-- NATURAL STREAM AUDIO -->
+    <audio id="natureAudio" src="sounds/stream.mp3" loop preload="auto"></audio>
+
+    <script>
+
+        // BREATHING EXERCISE
+
+        const circle = document.getElementById("breathingCircle");
+        const breathText = document.getElementById("breathText");
+
+        const startBtn = document.getElementById("startBtn");
+        const pauseBtn = document.getElementById("pauseBtn");
+
+        let breathingTimer = null;
+        let isRunning = false;
+        let phase = 0;
+
+        function breathingStep() {
+
+            if (phase === 0) {
+                breathText.textContent = "Breathe In";
+                circle.classList.add("expand");
+            }
+
+            else if (phase === 1) {
+                breathText.textContent = "Hold";
+            }
+
+            else if (phase === 2) {
+                breathText.textContent = "Breathe Out";
+                circle.classList.remove("expand");
+            }
+
+            else {
+                breathText.textContent = "Hold";
+            }
+
+            phase = (phase + 1) % 4;
+        }
+
+        startBtn.addEventListener("click", function () {
+
+            if (isRunning) return;
+
+            isRunning = true;
+            phase = 0;
+
+            breathingStep();
+
+            breathingTimer = setInterval(breathingStep, 4000);
+
+            startBtn.textContent = "Breathing...";
+        });
+
+        pauseBtn.addEventListener("click", function () {
+
+            isRunning = false;
+
+            clearInterval(breathingTimer);
+            breathingTimer = null;
+
+            circle.classList.remove("expand");
+            breathText.textContent = "Paused";
+
+            startBtn.textContent = "Start Breathing";
+        });
+
+
+        // NATURAL AMBIENT SOUND
+
+        const natureAudio = document.getElementById("natureAudio");
+
+        const soundBtn = document.getElementById("soundBtn");
+        const muteBtn = document.getElementById("muteBtn");
+        const volume = document.getElementById("volume");
+        const soundStatus = document.getElementById("soundStatus");
+
+        natureAudio.loop = true;
+        natureAudio.playbackRate = 0.85;
+        natureAudio.volume = Number(volume.value);
+
+        soundBtn.addEventListener("click", async function () {
+
+            if (natureAudio.paused) {
+
+                try {
+                    natureAudio.volume = Number(volume.value);
+                    await natureAudio.play();
+
+                    soundBtn.textContent = "❚❚ Pause Nature Sound";
+                    soundStatus.textContent = "Nature sound is playing. 🌿";
+                }
+
+                catch (error) {
+                    console.error("Audio error:", error);
+                    soundStatus.textContent =
+                        "Unable to play sound. Check sounds/stream.mp3.";
+                }
+
+            } else {
+
+                natureAudio.pause();
+
+                soundBtn.textContent = "▶ Play Nature Sound";
+                soundStatus.textContent = "Nature sound is paused.";
+            }
+
+        });
+
+        muteBtn.addEventListener("click", function () {
+
+            natureAudio.pause();
+
+            soundBtn.textContent = "▶ Play Nature Sound";
+            soundStatus.textContent = "Nature sound is currently off.";
+        });
+
+        volume.addEventListener("input", function () {
+
+            natureAudio.volume = Number(volume.value);
+
+        });
+
+        natureAudio.addEventListener("ended", function () {
+            soundBtn.textContent = "▶ Play Nature Sound";
+        });
+
+        natureAudio.addEventListener("error", function () {
+            soundStatus.textContent =
+                "Audio file not found. Check sounds/stream.mp3.";
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape — SERENOVA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .escape-section {
+            max-width: 1050px;
+            margin: 75px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .escape-section h2 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 500;
+            letter-spacing: -1.2px;
+            margin: 18px 0;
+        }
+
+        .escape-intro {
+            opacity: 0.65;
+            margin-bottom: 50px;
+            line-height: 1.8;
+        }
+
+        .escape-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin: 40px 0;
+        }
+
+        .escape-option {
+            min-height: 270px;
+            padding: 30px 22px;
+            border: 1px solid rgba(160, 190, 160, 0.2);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.025);
+            color: inherit;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.35s ease;
+        }
+
+        .escape-option:hover {
+            transform: translateY(-7px);
+            border-color: rgba(160, 190, 160, 0.6);
+            background: rgba(145, 169, 141, 0.08);
+        }
+
+        .escape-option.selected {
+            border-color: #91a98d;
+            background: rgba(145, 169, 141, 0.1);
+        }
+
+        .escape-icon {
+            font-size: 2.2rem;
+            margin-bottom: 28px;
+        }
+
+        .escape-option h3 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .escape-option p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            opacity: 0.65;
+        }
+
+        .escape-message-box {
+            max-width: 700px;
+            margin: 55px auto 35px;
+            padding: 35px;
+            border-top: 1px solid rgba(160, 190, 160, 0.2);
+            border-bottom: 1px solid rgba(160, 190, 160, 0.2);
+        }
+
+        .escape-message-box h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        #escapeMessage {
+            font-family: Georgia, serif;
+            font-size: 1.1rem;
+            line-height: 2;
+            opacity: 0.8;
+            min-height: 65px;
+        }
+
+        #finishEscape {
+            margin-top: 25px;
+            padding: 13px 26px;
+            border: 1px solid rgba(160, 190, 160, 0.4);
+            border-radius: 30px;
+            background: rgba(145, 169, 141, 0.12);
+            color: inherit;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #finishEscape:hover {
+            background: rgba(145, 169, 141, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .escape-note {
+            margin: 35px 0;
+            font-size: 0.85rem;
+            opacity: 0.5;
+            font-style: italic;
+        }
+
+        @media (max-width: 750px) {
+            .escape-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .escape-option {
+                min-height: auto;
+                padding: 25px;
+            }
+
+            .escape-icon {
+                margin-bottom: 15px;
+            }
+
+            .escape-section {
+                margin: 40px auto;
+            }
+
+            .escape-message-box {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+    <img src="images/serenova-logo.png" alt="Serenova">
+</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="mood.html">Your Mood</a>
+            <a href="explore.html" class="active">Explore</a>
+            <a href="garden.html">Your Garden</a>
+            <a href="journal.html">Journal</a>
+            <a href="checkin.html">Daily Check-in</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="escape-section">
+
+        <p class="tagline">A LITTLE ESCAPE</p>
+
+        <h2>Somewhere Far From The Noise.</h2>
+
+        <p class="escape-intro">
+            Leave the rush behind for a moment.<br>
+            Choose a place and let your mind wander.
+        </p>
+
+        <div class="escape-grid">
+
+            <button class="escape-option" type="button" data-place="water">
+                <div class="escape-icon">🌊</div>
+                <h3>Ocean</h3>
+                <p>Listen to the gentle waves and let everything slow down.</p>
+            </button>
+
+            <button class="escape-option" type="button" data-place="forest">
+                <div class="escape-icon">🌲</div>
+                <h3>Forest</h3>
+                <p>Walk through a quiet forest and breathe in the stillness.</p>
+            </button>
+
+            <button class="escape-option" type="button" data-place="mountain">
+                <div class="escape-icon">🏔️</div>
+                <h3>Mountains</h3>
+                <p>Feel the cool breeze and enjoy the endless open sky.</p>
+            </button>
+
+        </div>
+
+        <div class="escape-message-box">
+
+            <h3>Your Little Escape</h3>
+
+            <p id="escapeMessage">
+                Choose a place above. Your little moment of peace is waiting.
+            </p>
+
+            <button
+                type="button"
+                id="finishEscape"
+                onclick="completeActivity('escape')">
+                Complete Activity 🌱
+            </button>
+
+        </div>
+
+        <p class="escape-note">
+            Sometimes, a little imagination is all you need.
+        </p>
+
+        <a href="explore.html">← Back to Explore</a>
+
+    </section>
+
+    <footer>
+        <h2><h2>Serenova</h2></h2>
+        <p>Find Your Calm. Rediscover Yourself..</p>
+        <p class="footer-small">Take your time. Your journey is your own.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.querySelectorAll(".escape-option").forEach(button => {
+            button.addEventListener("click", function () {
+                document.querySelectorAll(".escape-option").forEach(option => {
+                    option.classList.remove("selected");
+                });
+
+                this.classList.add("selected");
+            });
+        });
+    </script>
+
+</body>
+</html>

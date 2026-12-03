@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Dashboard — SERENOVA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+    <img src="images/serenova-logo.png" alt="Serenova">
+</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="mood.html">Your Mood</a>
+            <a href="explore.html">Explore</a>
+            <a href="garden.html">Your Garden</a>
+            <a href="journal.html">Journal</a>
+            <a href="checkin.html">Daily Check-in</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="dashboard-section">
+
+        <p class="tagline">YOUR PERSONAL SPACE</p>
+
+        <h2>Your Journey, Your Progress.</h2>
+
+        <p class="dashboard-intro">
+            Every little step matters. Here's a look at your journey so far.
+        </p>
+
+        <!-- DASHBOARD OVERVIEW -->
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <span>🌱</span>
+                <h3 id="dashboardGrowth">0</h3>
+                <p>Growth Points</p>
+            </div>
+
+            <div class="dashboard-card">
+                <span>📝</span>
+                <h3 id="dashboardJournal">0</h3>
+                <p>Journal Entries</p>
+            </div>
+
+            <div class="dashboard-card">
+                <span>📅</span>
+                <h3 id="dashboardCheckins">0</h3>
+                <p>Daily Check-ins</p>
+            </div>
+
+            <div class="dashboard-card">
+                <span>🌸</span>
+                <h3 id="dashboardFlower">Not Selected</h3>
+                <p>Your Chosen Flower</p>
+            </div>
+
+        </div>
+
+        <!-- ACTIVITY HISTORY -->
+
+        <div class="activity-history-section">
+
+            <p class="tagline">YOUR LITTLE ACHIEVEMENTS</p>
+
+            <h3>Your Activity Journey</h3>
+
+            <p>Every moment you spend with yourself counts.</p>
+
+            <div class="activity-history-grid">
+
+                <div class="activity-history-card">
+                    <span>🌿</span>
+                    <h3 id="calmCount">0</h3>
+                    <p>Calm Activities</p>
+                </div>
+
+                <div class="activity-history-card">
+                    <span>🎨</span>
+                    <h3 id="createCount">0</h3>
+                    <p>Creative Activities</p>
+                </div>
+
+                <div class="activity-history-card">
+                    <span>🌙</span>
+                    <h3 id="escapeCount">0</h3>
+                    <p>Escape Activities</p>
+                </div>
+
+                <div class="activity-history-card">
+                    <span>🏆</span>
+                    <h3 id="totalActivityCount">0</h3>
+                    <p>Total Activities</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PERSONAL GROWTH LEVEL -->
+
+        <div class="growth-level-section">
+
+            <p class="tagline">YOUR PERSONAL JOURNEY</p>
+
+            <h3 id="growthLevelTitle">🌱 Little Seed</h3>
+
+            <p id="growthLevelMessage">
+                Every journey begins with a single step.
+            </p>
+
+            <div class="growth-level-bar">
+                <div id="growthLevelFill"></div>
+            </div>
+
+            <p id="growthLevelProgress">0 / 3 Growth Points</p>
+
+        </div>
+
+        <!-- MOOD & WELL-BEING INSIGHTS -->
+
+        <div class="mood-insights-section">
+
+            <p class="tagline">UNDERSTANDING YOURSELF</p>
+
+            <h3>Mood & Well-being Insights</h3>
+
+            <p class="insights-intro">
+                A gentle look at how you've been feeling lately.
+            </p>
+
+            <div class="insights-grid">
+
+                <div class="insight-card">
+                    <span>🌤️</span>
+                    <h3 id="mostCommonMood">Not enough data</h3>
+                    <p>Your Most Common Mood</p>
+                </div>
+
+                <div class="insight-card">
+                    <span>⚡</span>
+                    <h3 id="averageEnergy">--</h3>
+                    <p>Your Average Energy</p>
+                </div>
+
+                <div class="insight-card">
+                    <span>📊</span>
+                    <h3 id="totalMoodEntries">0</h3>
+                    <p>Total Mood Check-ins</p>
+                </div>
+
+            </div>
+
+            <!-- MOOD TREND CHART -->
+
+            <div class="mood-trend-section">
+
+                <h3>Your Mood Journey</h3>
+
+                <p>
+                    See how your feelings have changed across your last 7 check-ins.
+                </p>
+
+                <div class="mood-chart-container">
+
+                    <canvas id="moodTrendChart" height="220"></canvas>
+
+                </div>
+
+                <div id="moodTooltip" class="mood-tooltip">
+
+                    <strong id="tooltipMood">Mood</strong>
+
+                    <p id="tooltipDate">Date</p>
+
+                    <p id="tooltipEnergy">Energy</p>
+
+                </div>
+
+                <p class="chart-note">
+                    Every mood is valid. This graph is here to help you reflect,
+                    not judge yourself.
+                </p>
+
+            </div>
+
+            <!-- PERSONAL REFLECTION -->
+
+            <div class="insight-reflection">
+
+                <h3>A Little Reflection</h3>
+
+                <p id="moodReflection">
+                    Every feeling deserves space. Take a moment to understand yours.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD MESSAGE -->
+
+        <div class="dashboard-message">
+
+            <h3>Remember This</h3>
+
+            <p>
+                You don't have to grow every day.
+                Even taking a pause is part of your journey.
+            </p>
+
+        </div>
+
+        <a href="explore.html" class="main-button">
+            Continue Your Journey →
+        </a>
+
+    </section>
+
+    <footer>
+
+        <h2><h2>Serenova</h2></h2>
+
+        <p>Find Your Calm. Rediscover Yourself..</p>
+
+        <p class="footer-small">
+            Take your time. Your journey is your own.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

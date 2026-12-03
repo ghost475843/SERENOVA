@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Garden — SERENOVA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+       <a href="index.html" class="logo">
+    <img src="images/serenova-logo.png" alt="Serenova">
+</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="mood.html">Your Mood</a>
+            <a href="explore.html">Explore</a>
+            <a href="garden.html" class="active">Your Garden</a>
+            <a href="journal.html">Journal</a>
+            <a href="checkin.html">Daily Check-in</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="garden-section">
+
+        <p class="tagline">YOUR PERSONAL SPACE</p>
+
+        <h2>A World That Grows With You.</h2>
+
+        <p class="garden-description">
+            Every little step you take matters.
+            Watch your personal garden grow as you spend time with yourself.
+        </p>
+
+        <div class="garden-box">
+
+            <div class="garden-stats">
+                <p>YOUR GROWTH POINTS</p>
+                <h3 id="growthPoints">0</h3>
+            </div>
+
+            <div class="garden-world">
+
+                <div class="garden-plants" id="plants">
+                    🌱
+                </div>
+
+                <div class="garden-ground"></div>
+
+            </div>
+
+            <h3 id="gardenLevel">A New Beginning</h3>
+
+            <p id="gardenMessage">
+                Every garden starts with a single seed.
+            </p>
+
+        </div>
+
+        <div class="garden-progress">
+
+            <h3 id="taskTitle">Your Growth Journey</h3>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <p id="progressText">0% completed</p>
+
+            <p id="remainingText">
+                Start exploring to grow your garden.
+            </p>
+
+        </div>
+
+        <!-- Next Button -->
+        <div class="garden-next">
+            <a href="journal.html" id="gardenNextBtn">
+                Next →
+            </a>
+        </div>
+
+    </section>
+
+    <footer>
+
+        <h2><h2>Serenova</h2></h2>
+
+        <p>Find Your Calm. Rediscover Yourself..</p>
+
+        <p class="footer-small">
+            Take your time. Your journey is your own.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

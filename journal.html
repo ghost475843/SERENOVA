@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Space — SERENOVA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+    <img src="images/serenova-logo.png" alt="Serenova">
+</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="mood.html">Your Mood</a>
+            <a href="explore.html">Explore</a>
+            <a href="garden.html">Your Garden</a>
+            <a href="journal.html" class="active">My Space</a>
+            <a href="checkin.html">Daily Check-in</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="journal-section myspace-section">
+
+        <p class="tagline">A LITTLE SPACE THAT'S JUST YOURS</p>
+
+        <h2>Welcome to Your Space.</h2>
+
+        <p class="journal-intro">
+            A place to pause, reflect and let your thoughts breathe.
+            No pressure to be perfect. Just be yourself.
+        </p>
+
+        <div class="myspace-date" id="myspaceDate"></div>
+
+        <div class="myspace-layout">
+
+            <!-- WRITE YOUR DIARY -->
+
+            <div class="journal-card myspace-write">
+
+                <div class="myspace-heading">
+                    <div>
+                        <p class="myspace-eyebrow">TODAY'S DIARY</p>
+                        <h3>Dear Diary,</h3>
+                    </div>
+                    <span class="myspace-icon">✍️</span>
+                </div>
+
+                <label for="journalMood">How are you feeling today?</label>
+
+                <select id="journalMood">
+                    <option value="Happy">😊 Happy</option>
+                    <option value="Calm">😌 Calm</option>
+                    <option value="Sad">😔 Sad</option>
+                    <option value="Anxious">😟 Anxious</option>
+                    <option value="Overwhelmed">😣 Overwhelmed</option>
+                    <option value="Confused">😶 Confused</option>
+                    <option value="Grateful">🥹 Grateful</option>
+                    <option value="Other">✨ Something else</option>
+                </select>
+
+                <div class="reflection-area">
+
+                    <div class="reflection-heading">
+                        <h4>A moment to reflect</h4>
+                        <span>Need a little inspiration?</span>
+                    </div>
+
+                    <div class="reflection-prompts">
+
+                        <button type="button" class="reflection-prompt">
+                            What made you smile today?
+                        </button>
+
+                        <button type="button" class="reflection-prompt">
+                            What's been on your mind lately?
+                        </button>
+
+                        <button type="button" class="reflection-prompt">
+                            What are you grateful for today?
+                        </button>
+
+                        <button type="button" class="reflection-prompt">
+                            What is one thing you wish you could change?
+                        </button>
+
+                        <button type="button" class="reflection-prompt">
+                            What do you want to tell your future self?
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <label class="diary-label" for="journalText">
+                    Write whatever is on your mind.
+                </label>
+
+                <textarea
+                    id="journalText"
+                    placeholder="Dear diary, today I feel..."
+                ></textarea>
+
+                <div class="journal-bottom">
+
+                    <p id="journalMessage">
+                        Your thoughts deserve a little space.
+                    </p>
+
+                    <button id="saveJournal" type="button">
+                        Save Today's Entry →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PREVIOUS MEMORIES -->
+
+            <div class="journal-history myspace-history">
+
+                <div class="myspace-heading">
+                    <div>
+                        <p class="myspace-eyebrow">YOUR PERSONAL MEMORIES</p>
+                        <h3>Little Moments.</h3>
+                    </div>
+
+                    <span class="myspace-icon">♡</span>
+                </div>
+
+                <p class="history-description">
+                    Every entry is a little piece of your journey.
+                    Come back whenever you want.
+                </p>
+
+                <div class="memory-count" id="memoryCount">
+                    Your memories are waiting here.
+                </div>
+
+                <div id="journalEntries">
+                    Your saved entries will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="journal-privacy">
+            🔒 Your diary stays in this browser. Entries are saved locally
+            and are not uploaded to a server.
+        </p>
+
+    </section>
+
+
+    <footer>
+
+        <h2><h2>Serenova</h2></h2>
+
+        <p>Find Your Calm. Rediscover Yourself..</p>
+
+        <p class="footer-small">
+            Take your time. Your journey is your own.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

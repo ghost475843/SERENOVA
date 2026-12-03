@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore — SERENOVA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .explore-section {
+            max-width: 1100px;
+            margin: 75px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .explore-section h2 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 500;
+            letter-spacing: -1.2px;
+            margin: 18px 0;
+        }
+
+        .explore-intro {
+            opacity: 0.65;
+            margin-bottom: 55px;
+            font-size: 1rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .cards .card {
+            position: relative;
+            min-height: 260px;
+            padding: 35px 25px;
+            box-sizing: border-box;
+            text-align: left;
+            border: 1px solid rgba(160, 190, 160, 0.2);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.025);
+            cursor: pointer;
+            transition: transform 0.35s ease,
+                        border-color 0.35s ease,
+                        background 0.35s ease;
+        }
+
+        .cards .card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(160, 190, 160, 0.55);
+            background: rgba(145, 169, 141, 0.07);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .cards .card h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .cards .card p {
+            font-size: 0.92rem;
+            line-height: 1.8;
+            opacity: 0.65;
+            margin-bottom: 25px;
+        }
+
+        .cards .card span {
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            opacity: 0.85;
+        }
+
+        .activity-box {
+            max-width: 650px;
+            margin: 55px auto 35px;
+            padding: 25px;
+            border-top: 1px solid rgba(160, 190, 160, 0.2);
+            border-bottom: 1px solid rgba(160, 190, 160, 0.2);
+            opacity: 0.8;
+        }
+
+        .explore-note {
+            margin-top: 35px;
+            font-size: 0.85rem;
+            opacity: 0.5;
+            font-style: italic;
+        }
+
+        @media (max-width: 750px) {
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .cards .card {
+                min-height: auto;
+                padding: 28px;
+            }
+
+            .card-icon {
+                margin-bottom: 18px;
+            }
+
+            .explore-section {
+                margin: 40px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+    <img src="images/serenova-logo.png" alt="Serenova">
+</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="mood.html">Your Mood</a>
+            <a href="explore.html" class="active">Explore</a>
+            <a href="garden.html">Your Garden</a>
+            <a href="journal.html">Journal</a>
+            <a href="checkin.html">Daily Check-in</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="explore-section">
+
+        <p class="tagline">EXPLORE YOUR WORLD</p>
+
+        <h2>Find Your Own Little Escape.</h2>
+
+        <p class="explore-intro">
+            Some days you need silence. Some days you need expression.
+            Choose what feels right today.
+        </p>
+
+        <div class="cards">
+
+            <div class="card" data-activity="calm">
+                <div class="card-icon">🌿</div>
+                <h3>Calm</h3>
+                <p>Slow down, take a breath and give yourself a moment of peace.</p>
+                <span>Find your calm &nbsp; →</span>
+            </div>
+
+            <div class="card" data-activity="create">
+                <div class="card-icon">✧</div>
+                <h3>Create</h3>
+                <p>Turn your thoughts into words. Let your imagination find its way.</p>
+                <span>Express yourself &nbsp; →</span>
+            </div>
+
+            <div class="card" data-activity="escape">
+                <div class="card-icon">☾</div>
+                <h3>Escape</h3>
+                <p>Leave the noise behind and explore a quieter world within.</p>
+                <span>Take a little escape &nbsp; →</span>
+            </div>
+
+        </div>
+
+        <div class="activity-box" id="activityBox">
+            <p>Your next little experience is waiting here.</p>
+        </div>
+
+        <p class="explore-note">
+            Take breaks whenever you need. There's no pressure to finish anything.
+        </p>
+
+    </section>
+
+    <footer>
+        <h2><h2>Serenova</h2></h2>
+        <p>Find Your Calm. Rediscover Yourself..</p>
+        <p class="footer-small">Take your time. Your journey is your own.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

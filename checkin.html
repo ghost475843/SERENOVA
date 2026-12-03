@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Check-in — SERENOVA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+    <img src="images/serenova-logo.png" alt="Serenova">
+</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="mood.html">Your Mood</a>
+            <a href="explore.html">Explore</a>
+            <a href="garden.html">Your Garden</a>
+            <a href="journal.html">Journal</a>
+            <a href="checkin.html" class="active">Daily Check-in</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="checkin-section">
+
+        <p class="tagline">A MOMENT FOR YOURSELF</p>
+
+        <h2>Let's Check In With You.</h2>
+
+        <p class="checkin-intro">
+            Before you move forward, take a moment to understand
+            how you're feeling today.
+        </p>
+
+        <div class="checkin-container">
+
+            <div class="checkin-card">
+
+                <h3>1. How are you feeling today?</h3>
+
+                <div class="checkin-moods">
+
+                    <button type="button" class="checkin-mood" data-mood="Happy">
+                        😊
+                        <span>Happy</span>
+                    </button>
+
+                    <button type="button" class="checkin-mood" data-mood="Calm">
+                        🌿
+                        <span>Calm</span>
+                    </button>
+
+                    <button type="button" class="checkin-mood" data-mood="Sad">
+                        😔
+                        <span>Sad</span>
+                    </button>
+
+                    <button type="button" class="checkin-mood" data-mood="Anxious">
+                        😵
+                        <span>Anxious</span>
+                    </button>
+
+                    <button type="button" class="checkin-mood" data-mood="Tired">
+                        😴
+                        <span>Tired</span>
+                    </button>
+
+                    <button type="button" class="checkin-mood" data-mood="Confused">
+                        🌫️
+                        <span>Confused</span>
+                    </button>
+
+                </div>
+
+                <h3>2. How is your energy today?</h3>
+
+                <div class="energy-options">
+
+                    <button type="button" class="energy-btn" data-energy="Low">
+                        Low
+                    </button>
+
+                    <button type="button" class="energy-btn" data-energy="Medium">
+                        Medium
+                    </button>
+
+                    <button type="button" class="energy-btn" data-energy="High">
+                        High
+                    </button>
+
+                </div>
+
+                <h3>3. What's on your mind?</h3>
+
+                <textarea
+                    id="checkinThought"
+                    placeholder="Anything you'd like to share with yourself? (Optional)"
+                ></textarea>
+
+                <button type="button" id="completeCheckin" class="checkin-submit">
+                    Complete My Check-in →
+                </button>
+
+                <p id="checkinMessage" aria-live="polite"></p>
+
+            </div>
+
+            <div class="checkin-history">
+
+                <h3>Your Check-in History</h3>
+
+                <p>Look back at the moments you've recorded.</p>
+
+                <div id="checkinHistory">
+                    Your daily check-ins will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="checkin-note">
+            There is no perfect mood or perfect day.
+            Be honest with yourself. ❤️
+        </p>
+
+    </section>
+
+    <footer>
+
+    <h2>Serenova</h2>
+
+        <p>Find Your Calm. Rediscover Yourself..</p>
+
+        <p class="footer-small">
+            Take your time. Your journey is your own.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
